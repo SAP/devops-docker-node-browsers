@@ -17,7 +17,7 @@ jobs:
       matrix:
         base-image-tag: [22-bookworm, 22-trixie, 24-bookworm, 24-trixie, 26-trixie]
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - name: Determine Java version
         id: java_version
         run: |
@@ -53,7 +53,7 @@ jobs:
         run: |
           docker tag ppiper/node-browsers:${{ env.PIPER_version }}-${{ matrix.base-image-tag }} ppiper/node-browsers:${{ env.PIPER_version }}
           docker push ppiper/node-browsers:${{ env.PIPER_version }}
-      - uses: SAP/project-piper-action@master
+      - uses: SAP/project-piper-action@f17ad180226247ef7f45e40bcb5b20b222b8c04c # master as of 2026-12-04
         if: ${{ matrix.base-image-tag == '26-trixie' }}
         with:
           piper-version: latest

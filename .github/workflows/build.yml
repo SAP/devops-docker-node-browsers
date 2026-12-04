@@ -21,7 +21,7 @@ jobs:
       matrix:
         base-image-tag: [22-bookworm, 22-trixie, 24-bookworm, 24-trixie, 26-trixie]
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
     - name: Determine Java version
       id: java_version
       run: |
