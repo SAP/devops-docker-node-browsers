@@ -30,6 +30,17 @@ The contract of functionality exposed by docker files functionality needs
 to be documented, so it can be properly used. Implementation of a functionality
 and its documentation shall happen within the same commit(s).
 
+### GitHub Actions dependency policy
+
+All external GitHub Actions in workflows must be pinned to a full 40-character
+commit SHA, not a branch or tag. Add the release version in a trailing comment
+when available. Docker-based actions (`docker://...`) must be pinned to an
+immutable `sha256` image digest instead of a tag.
+
+When adding or updating an action, verify the commit or digest against its
+upstream repository or registry, review the changes, and run the workflow checks
+before merging. This policy also applies to SAP-owned actions.
+
 #### Consistent USER Instruction in the Dockerfile
 
 Set the user name (or UID) and the user group (or GID) to UID 1000 and GID 1000 to be consistent ith the Jenkins image.

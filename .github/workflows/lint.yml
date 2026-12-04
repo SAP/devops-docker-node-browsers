@@ -8,9 +8,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
     - name: Haskell Dockerfile Linter
-      uses: docker://cdssnc/docker-lint-github-action
+      uses: docker://cdssnc/docker-lint-github-action@sha256:b9d75cd9fc1c8fd1ee4bc735747526410de8c8e93f502b22f7771c3ba27c09ef
       with:
         # https://github.com/hadolint/hadolint/wiki/DL3008
         # https://github.com/hadolint/hadolint/wiki/DL3013
