@@ -9,13 +9,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-    - name: Haskell Dockerfile Linter
-      uses: docker://cdssnc/docker-lint-github-action@sha256:b9d75cd9fc1c8fd1ee4bc735747526410de8c8e93f502b22f7771c3ba27c09ef
+    - name: Lint Dockerfiles with Hadolint
+      uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
       with:
+        dockerfile: Dockerfile
+        recursive: true
+        # Keep new informational rules visible; fail on warnings and errors.
+        failure-threshold: warning
         # https://github.com/hadolint/hadolint/wiki/DL3008
         # https://github.com/hadolint/hadolint/wiki/DL3013
         # https://github.com/hadolint/hadolint/wiki/DL3016
         # https://github.com/hadolint/hadolint/wiki/DL3018
         # https://github.com/hadolint/hadolint/wiki/DL3015
         # https://github.com/hadolint/hadolint/wiki/DL3006 Make it work to build multiple node versions in one dockerfile via matrix build
-        args: --ignore DL3008 --ignore DL3013 --ignore DL3016 --ignore DL3018 --ignore DL3015 --ignore DL3006 --ignore SC1091
+        ignore: DL3008,DL3013,DL3016,DL3018,DL3015,DL3006,SC1091
