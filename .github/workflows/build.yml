@@ -43,7 +43,7 @@ jobs:
     - name: Push
       if: ${{ github.ref == 'refs/heads/master' }}
       run: |
-        echo ${{ secrets.DOCKERHUB_PASSWORD }} | docker login -u ${{ secrets.DOCKERHUB_USER }} --password-stdin
+        echo ${{ secrets.DOCKERHUB_PASSWORD }} | docker login -u ${{ vars.DOCKERHUB_USER }} --password-stdin
         docker push ppiper/node-browsers:${{ matrix.base-image-tag }}
         if [ "${{ matrix.base-image-tag }}" == 26-trixie ]; then
           docker push ppiper/node-browsers:latest
